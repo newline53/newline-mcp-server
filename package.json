@@ -8,7 +8,7 @@
   },
   "scripts": {
     "build": "rm -rf dist/ && tsc && chmod 755 dist/index.js",
-    "prepare": "npm run build",
+    "prepare": "npm run build && git config core.hooksPath .githooks || true",
     "test": "jest",
     "test:unit": "jest --testPathPattern=unit.spec",
     "test:integration": "jest --testPathPattern=integration.spec",
@@ -41,16 +41,17 @@
     "node": ">=18.0.0"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.29.0",
+    "@modelcontextprotocol/sdk": "^1.30.0",
     "dotenv": "^16.5.0",
     "https-proxy-agent": "^7.0.6",
     "jsonwebtoken": "^9.0.3",
     "node-fetch": "^2.7.0",
-    "uuid": "^11.1.0",
+    "uuid": "^11.1.1",
     "zod": "^3.24.2"
   },
   "overrides": {
-    "ajv": "^8.18.0"
+    "ajv": "^8.18.0",
+    "fast-uri": "^3.1.9"
   },
   "devDependencies": {
     "@types/dotenv": "^6.1.1",
